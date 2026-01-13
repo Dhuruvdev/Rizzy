@@ -30,8 +30,8 @@ class RizzMeCog(commands.Cog):
         app_commands.Choice(name="✨ Create New", value="CREATE"),
         app_commands.Choice(name="🛠️ Custom", value="CUSTOM"),
     ])
-    async def rizzme(self, interaction: discord.Interaction, tone: str = "Funny", length: str = "Medium", mode: str = None):
-        if mode:
+    async def rizzme(self, interaction: discord.Interaction, tone: str = "Funny", length: str = "Medium", mode: str = "NONE"):
+        if mode != "NONE":
             from ui.rizzme_view import RizzReplyModal, RizzCreateModal, RizzCustomModal
             if mode == "REPLY":
                 await interaction.response.send_modal(RizzReplyModal(tone, length))
@@ -50,7 +50,7 @@ class RizzMeCog(commands.Cog):
 
     @app_commands.command(name="rizz", description="Alias for /rizzme")
     async def rizz_alias(self, interaction: discord.Interaction):
-        await self.rizzme(interaction)
+        await self.rizzme.callback(self, interaction)
 
 async def setup(bot):
     await bot.add_cog(RizzMeCog(bot))

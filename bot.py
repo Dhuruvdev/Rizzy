@@ -21,7 +21,8 @@ class RizzBot(commands.Bot):
         print(f"Synced slash commands for {self.user}")
 
     async def on_ready(self):
-        print(f"Logged in as {self.user} (ID: {self.user.id})")
+        if self.user:
+            print(f"Logged in as {self.user} (ID: {self.user.id})")
         print("------")
         # Check OpenRouter API status
         from services.grok_client import GrokClient
@@ -37,4 +38,7 @@ class RizzBot(commands.Bot):
 
 if __name__ == "__main__":
     bot = RizzBot()
-    bot.run(TOKEN)
+    if TOKEN:
+        bot.run(TOKEN)
+    else:
+        print("ERROR: DISCORD_TOKEN not found in environment variables.")
