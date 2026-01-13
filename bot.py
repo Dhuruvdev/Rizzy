@@ -23,6 +23,17 @@ class RizzBot(commands.Bot):
     async def on_ready(self):
         print(f"Logged in as {self.user} (ID: {self.user.id})")
         print("------")
+        # Check Grok API status
+        from services.grok_client import GrokClient
+        grok = GrokClient()
+        # Simple test prompt to verify connection
+        print("Checking Grok API status...")
+        response = await grok.generate("You are a helpful assistant.", "Say 'API working'", temperature=0.1)
+        if response and "Error" not in response:
+            print(f"✅ Grok API: Connected and working! (Response: {response.strip()})")
+        else:
+            print("❌ Grok API: Connection failed. Check your API key or model name.")
+        print("------")
 
 if __name__ == "__main__":
     bot = RizzBot()

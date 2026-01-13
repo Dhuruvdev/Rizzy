@@ -19,13 +19,14 @@ class GrokClient:
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt}
             ],
-            "temperature": temperature,
-            "stream": False
+            "temperature": temperature
         }
 
         async with httpx.AsyncClient() as client:
             try:
                 response = await client.post(self.base_url, headers=headers, json=payload, timeout=30.0)
+                if response.status_code != 200:
+                    print(f"DEBUG: Status: {response.status_code} | Body: {response.text}")
                 response.raise_for_status()
                 data = response.json()
                 return data["choices"][0]["message"]["content"]
