@@ -16,7 +16,7 @@ class GrokClient:
         }
         
         payload = {
-            "model": "x-ai/grok-beta", # OpenRouter ID for Grok Beta
+            "model": "x-ai/grok-4.1-fast", # Current valid 2026 OpenRouter model
             "messages": [
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt}
