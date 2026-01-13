@@ -1,0 +1,145 @@
+You are a Senior Python Discord Bot Developer (5+ years) and Product Designer.
+Build a complete Discord bot named "Rizz Bot" in Python with a clean modular architecture.
+
+GOAL:
+Create a Discord bot that generates REALISTIC rizz replies (human-like texting) using Grok API.
+It must NOT sound like AI.
+It must use Discord Message Components v2 (Buttons, Select menus, Modals).
+Everything must be production-ready, scalable, and easy to extend.
+
+TECH STACK:
+- Python 3.10+
+- discord.py 2.4+
+- httpx (async)
+- python-dotenv
+- Modular architecture: cogs + services + ui
+- Grok API for text generation
+
+IMPORTANT RULES:
+- Never mention "I am an AI", "language model", "I can’t", etc.
+- Replies must feel like a real confident friend typing.
+- Gen-Z texting vibe (modern, natural, not robotic).
+- Max 1-2 emojis per line (optional).
+- No cringe, no overly formal tone.
+- Safety: no explicit sexual acts or porn. Keep it romantic/flirty only.
+- Support English + Hinglish.
+
+✅ COMMANDS REQUIRED (MVP):
+1) /rizzme (MAIN)
+2) /rizz (optional alias)
+
+✅ /RIZZME MODES (User Choices):
+The user can use the command in 2 ways:
+
+A) REPLY MODE (based on a message):
+User pastes the message they received like:
+"she said: ok"
+Bot generates 5 reply options.
+
+B) CREATE MODE (based on user need):
+User only gives intent like:
+"Write a sexy rizz for my gf"
+"Write a cute goodnight rizz"
+"Write a savage comeback"
+"Write a rizz to impress a crush"
+Bot generates a rizz message without needing a received message.
+
+✅ DISCORD UI FLOW:
+When user runs /rizzme:
+1) Bot sends an Embed:
+Title: "💘 Rizz Bot — /rizzme"
+Description: "Choose what you want and generate replies."
+2) Components v2:
+- Button Row: (Modes)
+  - 📨 Reply to Message
+  - ✨ Create New Rizz
+- Select Menu: (Tone)
+  - 🤣 Funny
+  - 🥶 Cold
+  - 😭 Soft
+  - 💀 Savage
+  - 🇮🇳 Desi
+  - 💘 Romantic
+  - 🔥 Sexy (flirty, non-explicit)
+- Select Menu: (Length)
+  - One-liner
+  - Medium (2-3 lines)
+  - Long (4-6 lines)
+- Button: 🔁 Remix (re-roll new options)
+
+✅ MODALS:
+If user picks "Reply to Message":
+Open modal fields:
+- "What did they say?" (required, paragraph)
+- "Your goal" (optional: flirt/comeback/apology/tease)
+
+If user picks "Create New Rizz":
+Open modal fields:
+- "What do you want to write?" (required)
+  examples: "Sexy rizz for my gf", "Apology rizz", "First DM rizz"
+- "Extra vibe" (optional)
+  examples: "Hinglish", "short", "confident", "no emojis", "gentle"
+
+✅ OUTPUT FORMAT:
+- Always return 5 options numbered 1-5
+- Output must be easy to copy (inside code block)
+- Each option should feel different (not small variations)
+- Keep it short + realistic like real texting
+
+✅ GROK API INTEGRATION:
+Use async httpx.
+Make a file services/grok_client.py with:
+async generate(system_prompt: str, user_prompt: str, temperature: float=0.9) -> str
+
+Assume env var:
+GROK_API_KEY=xxxx
+Example endpoint:
+POST https://api.x.ai/v1/chat/completions
+Body includes: model, messages, temperature
+
+✅ PROMPT ENGINE (Very Important):
+Create services/prompt_builder.py that builds a strong SYSTEM prompt.
+
+SYSTEM PROMPT MUST ENFORCE:
+- The bot is a real confident friend helping write texts
+- No AI mention
+- No cringe
+- No explicit sexual acts
+- Keep it clean flirty when "Sexy" tone selected
+- Numbered list 1-5 only
+- No extra commentary
+
+✅ ARCHITECTURE:
+Generate a full project structure like:
+
+rizz-bot/
+ ├─ bot.py
+ ├─ config.py
+ ├─ requirements.txt
+ ├─ .env.example
+ ├─ cogs/
+ │   ├─ rizzme_cog.py
+ │   ├─ help_cog.py (optional)
+ ├─ services/
+ │   ├─ grok_client.py
+ │   ├─ prompt_builder.py
+ │   ├─ style_engine.py
+ ├─ ui/
+ │   ├─ rizzme_view.py
+ │   ├─ rizzme_modal.py
+ └─ utils/
+     ├─ rate_limit.py (optional)
+     ├─ text_cleaner.py (optional)
+
+✅ OUTPUT REQUIREMENTS:
+- Provide complete working code for EVERY file.
+- Each file must be in a separate code block with filename above it.
+- Must run without missing imports.
+- Use ephemeral responses by default (privacy).
+- Add error handling for Grok API issues and show friendly message.
+- Include run instructions:
+  pip install -r requirements.txt
+  python bot.py
+
+✅ FINAL:
+Generate all code now. Do not skip files. Do not give pseudo-code.
