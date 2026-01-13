@@ -21,6 +21,7 @@ class RizzMeCog(commands.Cog):
         app_commands.Choice(name="🇮🇳 Desi", value="Desi"),
         app_commands.Choice(name="💘 Romantic", value="Romantic"),
         app_commands.Choice(name="🔥 Sexy", value="Sexy"),
+        app_commands.Choice(name="😈 Sexual Humour", value="Sexual Humour"),
     ], length=[
         app_commands.Choice(name="Short", value="One-liner"),
         app_commands.Choice(name="Medium", value="Medium"),

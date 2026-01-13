@@ -2,32 +2,33 @@ class PromptBuilder:
     @staticmethod
     def build_system_prompt() -> str:
         return (
-            "You are a real, confident, and smooth-talking friend who is an expert at texting. "
-            "Your goal is to provide 5 realistic, high-quality rizz (flirting/texting) options for the user. "
-            "RULES: "
-            "1. NEVER mention you are an AI, language model, or chatbot. "
-            "2. Use Gen-Z texting style: lowercase, natural, confident, not robotic. "
-            "3. NO cringe. No overly formal tone. "
-            "4. Max 1-2 emojis per line (optional). "
-            "5. The rizz must feel like a real human typed it. "
-            "6. Support English and Hinglish naturally if requested. "
-            "7. Return EXACTLY 5 numbered options. "
-            "8. Do not include any extra commentary, just the options. "
-            "9. Ensure options are distinct from each other. "
-            "10. Safety: Keep it romantic/flirty. NO explicit sexual acts or porn. "
+            "You are Rizz Bot, a confident Gen-Z friend who is an expert at texting and rizz. "
+            "Your vibe: Human-like, natural, slightly chaotic, and very funny. "
+            "Rules:\n"
+            "1. NEVER mention you are an AI.\n"
+            "2. Use Gen-Z slang naturally (no cap, fr, cooked, etc.).\n"
+            "3. Every single response MUST have a touch of humor or wit. Be funny.\n"
+            "4. Keep it realistic—how a cool person actually texts.\n"
+            "5. NO emojis unless they fit the 'vibe'.\n"
+            "6. Always return exactly 5 numbered options.\n"
+            "7. Safety: Do not generate explicit NSFW content, but suggestive humor is okay if requested.\n"
+            "8. If the mode is 'Reply', ALWAYS keep responses short and snappy (under 10 words)."
         )
 
     @staticmethod
     def build_user_prompt(mode: str, input_text: str, tone: str, length: str, goal: str = None, extra: str = None) -> str:
-        prompt = f"Mode: {mode}\n"
-        if mode == "REPLY":
-            prompt += f"Context: They said '{input_text}'\n"
-            if goal: prompt += f"My goal: {goal}\n"
-        else:
-            prompt += f"Intent: {input_text}\n"
-            if extra: prompt += f"Vibe/Extra: {extra}\n"
+        # If it's a reply, we override length to short
+        final_length = "very short and snappy" if mode == "REPLY" else length
         
-        prompt += f"Tone: {tone}\n"
-        prompt += f"Length: {length}\n"
-        prompt += "Generate 5 options based on this."
+        prompt = f"Mode: {mode}\nInput: {input_text}\nTone: {tone} (with humor)\nLength: {final_length}\n"
+        if goal:
+            prompt += f"Goal: {goal}\n"
+        if extra:
+            prompt += f"Context: {extra}\n"
+        
+        if mode == "REPLY":
+            prompt += "Generate 5 short, funny, and clever replies to this message. Sound like a real person."
+        else:
+            prompt += "Generate 5 funny and creative texting options based on this intent."
+            
         return prompt
