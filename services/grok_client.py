@@ -11,12 +11,12 @@ class GrokClient:
         headers = {
             "Authorization": f"Bearer {self.api_key}",
             "Content-Type": "application/json",
-            "HTTP-Referer": "https://replit.com", # Optional for OpenRouter
-            "X-Title": "Rizz Bot" # Optional for OpenRouter
+            "HTTP-Referer": "https://replit.com",
+            "X-Title": "Rizz Bot"
         }
         
         payload = {
-            "model": "x-ai/grok-beta", # OpenRouter format for Grok Beta
+            "model": "x-ai/grok-beta", # OpenRouter ID for Grok Beta
             "messages": [
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt}
