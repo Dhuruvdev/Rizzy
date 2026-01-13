@@ -49,44 +49,39 @@ class RizzCreateModal(ui.Modal, title="✨ Create New Rizz"):
         
         await interaction.followup.send(embed=embed, ephemeral=True)
 
+class RizzCustomModal(ui.Modal, title="🛠️ Custom Rizz"):
+    prompt_input = ui.TextInput(label="Your custom prompt", style=discord.TextStyle.paragraph, required=True, placeholder="e.g. Write a rizz for my gym crush who likes anime")
+
+    def __init__(self, tone, length):
+        super().__init__()
+        self.tone = tone
+        self.length = length
+        self.grok = GrokClient()
+
+    async def on_submit(self, interaction: discord.Interaction):
+        await interaction.response.defer(ephemeral=True)
+        system_p = PromptBuilder.build_system_prompt()
+        user_p = PromptBuilder.build_user_prompt("CREATE", self.prompt_input.value, self.tone, self.length)
+        rizz_options = await self.grok.generate(system_p, user_p)
+        embed = discord.Embed(title="💘 Custom Rizz", description=f"```\n{rizz_options}\n```", color=discord.Color.pink())
+        embed.set_footer(text=f"Tone: {self.tone} | Length: {self.length}")
+        await interaction.followup.send(embed=embed, ephemeral=True)
+
 class RizzMeView(ui.View):
-    def __init__(self):
+    def __init__(self, tone="Funny", length="Medium"):
         super().__init__(timeout=None)
-        self.tone = "Funny"
-        self.length = "Medium"
+        self.tone = tone
+        self.length = length
 
-    @ui.select(
-        placeholder="Choose Tone",
-        options=[
-            discord.SelectOption(label="Funny", value="Funny", emoji="🤣"),
-            discord.SelectOption(label="Cold", value="Cold", emoji="🥶"),
-            discord.SelectOption(label="Soft", value="Soft", emoji="😭"),
-            discord.SelectOption(label="Savage", value="Savage", emoji="💀"),
-            discord.SelectOption(label="Desi", value="Desi", emoji="🇮🇳"),
-            discord.SelectOption(label="Romantic", value="Romantic", emoji="💘"),
-            discord.SelectOption(label="Sexy", value="Sexy", emoji="🔥"),
-        ]
-    )
-    async def tone_select(self, interaction: discord.Interaction, select: ui.Select):
-        self.tone = select.values[0]
-        await interaction.response.edit_message(view=self)
-
-    @ui.select(
-        placeholder="Choose Length",
-        options=[
-            discord.SelectOption(label="One-liner", value="One-liner"),
-            discord.SelectOption(label="Medium (2-3 lines)", value="Medium"),
-            discord.SelectOption(label="Long (4-6 lines)", value="Long"),
-        ]
-    )
-    async def length_select(self, interaction: discord.Interaction, select: ui.Select):
-        self.length = select.values[0]
-        await interaction.response.edit_message(view=self)
-
-    @ui.button(label="📨 Reply to Message", style=discord.ButtonStyle.primary)
+    @ui.button(label="📨 Reply Mode", style=discord.ButtonStyle.primary)
     async def reply_btn(self, interaction: discord.Interaction, button: ui.Button):
         await interaction.response.send_modal(RizzReplyModal(self.tone, self.length))
 
-    @ui.button(label="✨ Create New Rizz", style=discord.ButtonStyle.success)
+    @ui.button(label="✨ Create Mode", style=discord.ButtonStyle.success)
     async def create_btn(self, interaction: discord.Interaction, button: ui.Button):
         await interaction.response.send_modal(RizzCreateModal(self.tone, self.length))
+
+    @ui.button(label="🛠️ Custom", style=discord.ButtonStyle.secondary)
+    async def custom_btn(self, interaction: discord.Interaction, button: ui.Button):
+        await interaction.response.send_modal(RizzCustomModal(self.tone, self.length))
+

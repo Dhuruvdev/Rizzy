@@ -14,12 +14,13 @@ class GrokClient:
         }
         
         payload = {
-            "model": "grok-beta",
+            "model": "grok-2-1212",
             "messages": [
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt}
             ],
-            "temperature": temperature
+            "temperature": temperature,
+            "stream": False
         }
 
         async with httpx.AsyncClient() as client:
