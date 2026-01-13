@@ -14,10 +14,14 @@ class RizzReplyModal(ui.Modal, title="📨 Reply to Message"):
         self.grok = GrokClient()
 
     async def on_submit(self, interaction: discord.Interaction):
+        # Input Sanitization: Strip whitespace and limit length
+        clean_msg = self.received_msg.value.strip()[:1000]
+        clean_goal = self.goal.value.strip()[:100] if self.goal.value else None
+        
         await interaction.response.defer(ephemeral=True)
         
         system_p = PromptBuilder.build_system_prompt()
-        user_p = PromptBuilder.build_user_prompt("REPLY", self.received_msg.value, self.tone, self.length, goal=self.goal.value)
+        user_p = PromptBuilder.build_user_prompt("REPLY", clean_msg, self.tone, self.length, goal=clean_goal)
         
         rizz_options = await self.grok.generate(system_p, user_p)
         
@@ -37,10 +41,14 @@ class RizzCreateModal(ui.Modal, title="✨ Create New Rizz"):
         self.grok = GrokClient()
 
     async def on_submit(self, interaction: discord.Interaction):
+        # Input Sanitization
+        clean_intent = self.intent.value.strip()[:500]
+        clean_vibe = self.vibe.value.strip()[:100] if self.vibe.value else None
+        
         await interaction.response.defer(ephemeral=True)
         
         system_p = PromptBuilder.build_system_prompt()
-        user_p = PromptBuilder.build_user_prompt("CREATE", self.intent.value, self.tone, self.length, extra=self.vibe.value)
+        user_p = PromptBuilder.build_user_prompt("CREATE", clean_intent, self.tone, self.length, extra=clean_vibe)
         
         rizz_options = await self.grok.generate(system_p, user_p)
         
@@ -59,9 +67,12 @@ class RizzCustomModal(ui.Modal, title="🛠️ Custom Rizz"):
         self.grok = GrokClient()
 
     async def on_submit(self, interaction: discord.Interaction):
+        # Input Sanitization
+        clean_prompt = self.prompt_input.value.strip()[:1000]
+        
         await interaction.response.defer(ephemeral=True)
         system_p = PromptBuilder.build_system_prompt()
-        user_p = PromptBuilder.build_user_prompt("CREATE", self.prompt_input.value, self.tone, self.length)
+        user_p = PromptBuilder.build_user_prompt("CREATE", clean_prompt, self.tone, self.length)
         rizz_options = await self.grok.generate(system_p, user_p)
         embed = discord.Embed(title="💘 Custom Rizz", description=f"```\n{rizz_options}\n```", color=discord.Color.pink())
         embed.set_footer(text=f"Tone: {self.tone} | Length: {self.length}")

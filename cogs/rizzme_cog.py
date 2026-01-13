@@ -30,7 +30,9 @@ class RizzMeCog(commands.Cog):
         app_commands.Choice(name="✨ Create New", value="CREATE"),
         app_commands.Choice(name="🛠️ Custom", value="CUSTOM"),
     ])
+    @app_commands.checks.cooldown(1, 10.0, key=lambda i: (i.guild_id, i.user.id))
     async def rizzme(self, interaction: discord.Interaction, tone: str = "Funny", length: str = "Medium", mode: str = "NONE"):
+        # Basic input sanitization is handled by discord.py Choice and Modal constraints
         if mode != "NONE":
             from ui.rizzme_view import RizzReplyModal, RizzCreateModal, RizzCustomModal
             if mode == "REPLY":
@@ -51,6 +53,17 @@ class RizzMeCog(commands.Cog):
     @app_commands.command(name="rizz", description="Alias for /rizzme")
     async def rizz_alias(self, interaction: discord.Interaction):
         await self.rizzme.callback(self, interaction)
+
+    @rizzme.error
+    async def rizzme_error(self, interaction: discord.Interaction, error: app_commands.AppCommandError):
+        if isinstance(error, app_commands.CommandOnCooldown):
+            await interaction.response.send_message(
+                f"Chill! Try again in {error.retry_after:.1f}s. 🥶", 
+                ephemeral=True
+            )
+        else:
+            print(f"Command Error: {error}")
+            await interaction.response.send_message("Something went wrong. 💀", ephemeral=True)
 
 async def setup(bot):
     await bot.add_cog(RizzMeCog(bot))
